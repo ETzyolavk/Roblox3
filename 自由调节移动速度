@@ -1,0 +1,38 @@
+由ETzyolavk制作开源
+local UIS = game:GetService("UserInputService")
+local plr = game.Players.LocalPlayer
+local char, hum
+
+-- 默认移速
+local baseSpeed = 16
+local currentSpeed = baseSpeed
+
+-- 刷新角色
+local function refreshChar(newChar)
+	char = newChar
+	hum = char:WaitForChild("Humanoid")
+	hum.WalkSpeed = currentSpeed
+end
+plr.CharacterAdded:Connect(refreshChar)
+if plr.Character then refreshChar(plr.Character) end
+
+-- 按键：=提速 -降速 R重置速度
+UIS.InputBegan:Connect(function(input,processed)
+	if processed then return end
+	if not hum then return end
+
+	if input.KeyCode == Enum.KeyCode.Equals then
+		currentSpeed += 5
+		hum.WalkSpeed = currentSpeed
+		print("当前移速："..currentSpeed)
+	elseif input.KeyCode == Enum.KeyCode.Minus then
+		currentSpeed -= 5
+		if currentSpeed < 1 then currentSpeed = 1 end
+		hum.WalkSpeed = currentSpeed
+		print("当前移速："..currentSpeed)
+	elseif input.KeyCode == Enum.KeyCode.R then
+		currentSpeed = baseSpeed
+		hum.WalkSpeed = currentSpeed
+		print("移速重置："..currentSpeed)
+	end
+end)
